@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Premium Dark Theme Colors */
+  --text: #9ca3af;
+  --text-h: #ffffff;
+  --bg: #0b1426; /* Deep Dark Blue-Black */
+  --border: rgba(212, 175, 55, 0.2); /* Subtle Gold Border */
+  --code-bg: #161b22;
+  --accent: #d4af37; /* Metallic Gold */
+  --accent-bg: rgba(212, 175, 55, 0.1);
+  --accent-border: rgba(212, 175, 55, 0.5);
+  --neon: #00f2ff; /* Cyberpunk Neon Blue */
+  
+  --shadow: rgba(0, 0, 0, 0.5) 0 10px 25px -5px, rgba(212, 175, 55, 0.1) 0 8px 10px -6px;
+
+  --sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  font: 18px/150% var(--sans);
+  letter-spacing: 0.2px;
+  color: var(--text);
+  background: var(--bg);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+#root {
+  width: 1200px;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+/* Bigger & Bolder Headings */
+h1 {
+  font-family: var(--sans);
+  font-weight: 900;
+  color: var(--accent); /* Gold Heading */
+  font-size: 64px;
+  letter-spacing: -2px;
+  margin: 40px 0;
+  text-transform: uppercase;
+  text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+}
+
+@media (max-width: 1024px) {
+  h1 {
+    font-size: 42px;
+    margin: 24px 0;
+  }
+}
+
+h2 {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-h);
+  margin-bottom: 12px;
+}
+
+/* Professional Card Style for Swap/Dashboard */
+.card {
+  background: rgba(22, 23, 29, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 30px;
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  border-color: var(--accent);
+  transform: translateY(-5px);
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 16px;
+  padding: 6px 12px;
+  background: var(--code-bg);
+  border-radius: 8px;
+  color: var(--accent); /* Code also looks premium */
+  border: 1px solid var(--border);
+}
+
+/* Scrollbar for Dark Theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
