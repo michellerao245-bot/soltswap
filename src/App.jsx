@@ -39,12 +39,15 @@ function App() {
                 path="/"
                 element={
                   <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-                    <div className="lg:col-span-2 hidden lg:block">
-                      <PriceChart symbol={selectedSymbol} />
-                    </div>
-                    <div className="flex justify-center">
-                      <SwapCard onTokenSelect={setSelectedSymbol} />
-                    </div>
+                    {/* Chart: Mobile pe dikhega (block), Swap ke neeche (order-2) */}
+<div className="w-full lg:col-span-2 order-2 lg:order-1">
+  <PriceChart symbol={selectedSymbol} />
+</div>
+
+{/* SwapCard: Mobile pe upar dikhega (order-1) */}
+<div className="flex justify-center order-1 lg:order-2">
+  <SwapCard onTokenSelect={setSelectedSymbol} />
+</div>
                   </div>
                 }
               />
